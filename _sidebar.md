@@ -12,4 +12,4 @@
 
 ### [**Placeholders**](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
 
-### [***Actions***](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)
+### [**Actions**](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)
