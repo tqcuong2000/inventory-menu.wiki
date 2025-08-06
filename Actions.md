@@ -1,16 +1,11 @@
 # Actions 
 
 Actions define what happens when a player clicks an item in your menu. They are the final step in adding powerful, interactive functionality to your layouts.
+Each action provides a different functionality, so choosing the correct one to fit your needs is crucial.For example, the 'teleport' action is designed specifically for teleportation and is the ideal choice for any teleport-related item.
 
 This guide will walk you through the correct JSON structure needed to configure different types of actions.
 
-## Action types
-
-Each action type provides a different functionality, so choosing the correct one to fit your needs is crucial.
-
-For example, the 'teleport' action is designed specifically for teleportation and is the ideal choice for any teleport-related item.
-
-## Command Action
+### 1. Command Action
 
 The Command Action offers ultimate flexibility by allowing you to run any command when an item is clicked. This versatility means you can achieve almost any functionality you need in one click.
 
