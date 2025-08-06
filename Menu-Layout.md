@@ -30,7 +30,7 @@ This type lets you fully define your item such as custom name, lore, and more.
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
 |slot|[`row`, `column`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on row 1, column 5 of the menu.
-|type|`"item"`|**Yes**|Type of menu item, value is `"item"`|
+|type|`"item"`|**Yes**|Must be set to `"item"`|
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Item Format.|
 |action|`Action`|No|An action to be performed when the item is clicked.|
 
@@ -40,18 +40,36 @@ This type is designed to be a navigator and simplifies your work by providing so
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
 |slot|[`row`, `column`]|**Yes**|Position of item.
-|type|`"navigate"'|**yes**|Type of menu item, value is `"navigate"`
-|navigate|`Navigate Action`|**Yes**|The navigate action see this.|
+|type|`"navigate"'|**yes**|Must be set to `"navigate"`
+|navigate|`Navigate Action`|**Yes**|The navigate action see this.
+
+### 3. For type 'advancement'
+As the name suggests, it shows your advancement progress. This can be default Minecraft advancements or ones you've added with a datapack. The item that appears in the menu depends on the advancement's display item.
+
+| Field | Type | Required? | Description |
+| :--- | :--- | :--- | :--- |
+|slot|[`row`, `column`]|**Yes**|Position of item.
+|type|`"advancement"'|**Yes**|Must be set to `"advancement"`
+|advancementId|`Identifier`|**Yes**|Your advancement id, for example: `"mineraft:story/mine_diamond"`, `"mypack:feed_a_parrot"`
+
+
 ## Basic Example
+
+Menu with a close button, a paper on click that sends a message "Hello!", and a Diamond advancement.
 
 ```json
 {
   "id": "example_menu",
   "name": "§3§lExample",
-  "group": ["example_group", 1]
+  "group": ["example_group", 1],
   "rows": 5,
   "items": [
-    {"slot":[5, 5], "type": "navigate", "navigate": "close"}
+    {"slot":[5, 5], "type": "navigate", "navigate": {"action":"close"}},
+    {"slot":[2, 4], "type": "item", "item":{"id":"minecraft:papper","components":{"custom_name":"§aSay hello!"}},
+      "action":{
+         "type":"sendmessage",
+         "message": "Hello!"}},
+    {"slot":[2,6], "type":"advancement", "advancementId":"minecraft:story/mine_diamond"}
   ]
 }
 ```
