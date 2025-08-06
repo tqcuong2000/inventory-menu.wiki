@@ -1,6 +1,6 @@
-[**Getting Started**](https://github.com/tqcuong2000/inventory-menu/wiki/Getting-Started)
+### [**Getting Started**](https://github.com/tqcuong2000/inventory-menu/wiki/Getting-Started)
 
-[**Menu Layout**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout)
+### [**Menu Layout**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout)
 
 > [**Menu structure**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#menu-structure)
 
@@ -10,4 +10,4 @@
 
 > [**Advancement item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#3-for-type-item)
 
-[**Placeholders**](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
+### [**Placeholders**](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
