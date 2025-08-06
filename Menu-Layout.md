@@ -29,8 +29,9 @@ Each item in the items list should have the following structure. The exact field
 This type lets you fully define your item such as custom name, lore, and more.
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-|slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the menu.
+menu.
 |type|`"item"`|**Yes**|Must be set to `"item"`|
+|slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the 
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Items Format.|
 |action|`Action`|No|An action to be performed when the item is clicked.|
 
@@ -39,8 +40,8 @@ This type is designed to be a navigator and simplifies your work by providing so
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-|slot|[`int`, `int`]|**Yes**|Position of item.
 |type|`"navigate"'|**Yes**|Must be set to `"navigate"`
+|slot|[`int`, `int`]|**Yes**|Position of item.
 |action|`"close"`,`"open_menu"`, `next_page`,`"previous_page"`|**Yes**|The navigate action, this will redicret you to another menu or close the current one.
 |menu|`String`|**Yes/No**|Id of the menu that will be opened. Only required if action value is `"open_menu"`
 
@@ -49,11 +50,11 @@ As the name suggests, it shows your advancement progress. This can be default Mi
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-|slot|[`int`, `int`]|**Yes**|Position of item.
 |type|`"advancement"`|**Yes**|Must be set to `"advancement"`
+|slot|[`int`, `int`]|**Yes**|Position of item.
 |advancementId|`Identifier`|**Yes**|Your advancement id, for example: `"mineraft:story/mine_diamond"`, `"mypack:feed_a_parrot"`
 
-## Some Important Note
+## Important Note
 * The first index of `slot` field (row index) can't be larger than the `rows` field of the menu. Obviously, the item's slot can't be larger than the size of menu itself.
 * These field `TextComponent` and `ItemStack` is default Minecraft JSON format, meaning you can use datapack generator on [Misode Datapack Generator](https://misode.github.io/) to design them.
 
