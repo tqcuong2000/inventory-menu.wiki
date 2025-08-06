@@ -14,11 +14,11 @@ These are the top-level fields in your JSON object.
 | :--- | :--- | :--- | :--- |
 | id | `String` | **Yes** | A unique identifier for your menu. If two menus share the same id, only one will be loaded|
 | name | `TextComponent` | No | The title displayed at the top of the menu. Defaults to an empty title if not set.|
-| rows | `1-6` | No | The number of rows in the menu. Must be between 1 and 6. Defaults to 3.|
-| group | {`"name"`:`name`, `"index"`:`index`} | No | Use for grouping this menu with others.|
-| items | `Item List` | **Yes** | A list where each object defines an item to be displayed in the menu.|
+| rows | `Int[1-6]` | No | The number of rows in the menu. Must be between 1 and 6. Defaults to 3.|
+| group | {`"name"`:`String`, `"index"`:`int`} | No | Use for grouping this menu with others.|
+| items | `ItemsList` | **Yes** | A list where each object defines an item to be displayed in the menu.|
 
-## Item list
+## Items list
 Contains a list of items that appears in your menu, following a format like this: [{`_item1_`},{`__item2__`}]
 
 There are currently 3 item types, each type has its own function depending on your purpose. More types will be added in the future.The types are `item`, `navigate` and `advancement`.
@@ -29,9 +29,9 @@ Each item in the items list should have the following structure. The exact field
 This type lets you fully define your item such as custom name, lore, and more.
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-|slot|[`row`, `column`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on row 1, column 5 of the menu.
+|slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the menu.
 |type|`"item"`|**Yes**|Must be set to `"item"`|
-|item|`ItemStack`|**Yes**|Represent the item, following Minecraft Item Format.|
+|item|`ItemStack`|**Yes**|Represent the item, following Minecraft Items Format.|
 |action|`Action`|No|An action to be performed when the item is clicked.|
 
 ### 2. For type `navigate`:
@@ -39,17 +39,18 @@ This type is designed to be a navigator and simplifies your work by providing so
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-|slot|[`row`, `column`]|**Yes**|Position of item.
-|type|`"navigate"'|**yes**|Must be set to `"navigate"`
-|navigate|`Navigate Action`|**Yes**|The navigate action see this.
+|slot|[`int`, `int`]|**Yes**|Position of item.
+|type|`"navigate"'|**Yes**|Must be set to `"navigate"`
+|action|`"close"`,`"open_menu"`, `next_page`,`"previous_page"`|**Yes**|The navigate action, this will redicret you to another menu or close the current one.
+|to|`String`|**Yes/No**|Id of the menu that will be opened. Only required if action value is `"open_menu"`
 
 ### 3. For type `advancement`:
 As the name suggests, it shows your advancement progress. This can be default Minecraft advancements or ones you've added with a datapack. The item that appears in the menu depends on the advancement's display item.
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-|slot|[`row`, `column`]|**Yes**|Position of item.
-|type|`"advancement"'|**Yes**|Must be set to `"advancement"`
+|slot|[`int`, `int`]|**Yes**|Position of item.
+|type|`"advancement"`|**Yes**|Must be set to `"advancement"`
 |advancementId|`Identifier`|**Yes**|Your advancement id, for example: `"mineraft:story/mine_diamond"`, `"mypack:feed_a_parrot"`
 
 
