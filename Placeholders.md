@@ -25,7 +25,6 @@ List of placeholders that corresponding to menu opener
 
 | Name | Value |
 |---|---|
-
 |`%worldname%`|Name of the world|
 |`%Worlddays%`|Days passed|
 |`%difficulty%`|Difficulty level|
@@ -42,6 +41,7 @@ List of placeholders that corresponding to menu opener
 
 ## Others placeholders
 On the next page, we will introduce actions, each of which provides a list of placeholders for you to choose from. This will bring dynamic menu item displays to the next level.
+
 _Much more placeholders will be added in the future_
 
 
