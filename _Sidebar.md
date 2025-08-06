@@ -1,0 +1,1 @@
+[Getting Started](https://github.com/tqcuong2000/inventory-menu/wiki/Getting-Started)
