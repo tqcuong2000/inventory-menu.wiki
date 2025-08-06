@@ -13,9 +13,9 @@ These are the top-level fields in your JSON object.
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
 | id | `String` | **Yes** | A unique identifier for your menu. If two menus share the same id, only one will be loaded|
-| name | `Text Component` | No | The title displayed at the top of the menu. Defaults to an empty title if not set.|
+| name | `TextComponent` | No | The title displayed at the top of the menu. Defaults to an empty title if not set.|
 | rows | `1-6` | No | The number of rows in the menu. Must be between 1 and 6. Defaults to 3.|
-| group | [`name`, `index`] | No | Use for grouping this menu with others.|
+| group | {"name":`name`,"index":`index`} | No | Use for grouping this menu with others.|
 | items | `Item List` | **Yes** | A list where each object defines an item to be displayed in the menu.|
 
 ## Item list
