@@ -13,3 +13,5 @@
 ### [**Placeholders**](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
 
 ### [**Actions**](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)
+
+>[Teleport action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)
