@@ -1,5 +1,5 @@
-# Getting started
-To create menus with this tool, your project needs to be set up within a Minecraft Datapack.<br><br>
+### Prepare the datapack
+To create menus with this mod, your project needs to be set up within a Minecraft Datapack.<br><br>
 A Datapack is a standard Minecraft feature used for adding and modifying game content. However, for our purposes, you do not need to know how to code a Datapack. You only need to use its folder structure as a place to store your JSON menu files. All your JSON menu files must be placed inside the following directory within your datapack: `yourpack/data/your_namespace/menu/`
 
 ### How do I create my first menu?
