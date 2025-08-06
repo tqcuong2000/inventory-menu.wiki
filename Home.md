@@ -14,8 +14,8 @@ Menus are defined using JSON files. You can use any text editor, but I recommend
 ]
 }
 ```
-Now, save this file as my_first_menu.json in the correct directory inside your datapack, then use `/reload` command and `/menu my_first_menu`, the menu should appears, if not make sure to check if your datapack enabled by use `/datapack list` and `/datapack enable` commands.<br>
-The result is like this:
+Now, save this file as` my_first_menu.json` in the correct directory inside your datapack, then use `/reload` command and `/menu my_first_menu`, the menu should appears, if not make sure to check if your datapack enabled by use `/datapack list` and `/datapack enable` commands.<br>
+The menu should appears like this:
 
 <img width="355" height="153" alt="image" src="https://github.com/user-attachments/assets/139a3b0c-aa5f-4c98-8cee-0579eaafeacf" />
 
