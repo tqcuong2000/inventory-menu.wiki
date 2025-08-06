@@ -53,6 +53,10 @@ As the name suggests, it shows your advancement progress. This can be default Mi
 |type|`"advancement"`|**Yes**|Must be set to `"advancement"`
 |advancementId|`Identifier`|**Yes**|Your advancement id, for example: `"mineraft:story/mine_diamond"`, `"mypack:feed_a_parrot"`
 
+## Some Important Note
+* The first index of `slot` field (row index) can't be larger than the `rows` field of the menu. Obviously, the item's slot can't be larger than the size of menu itself.
+* These field `TextComponent` and `ItemStack` is default Minecraft JSON format, meaning you can use datapack generator on [Misode Datapack Generator](https://misode.github.io/) to design them.
+
 
 ## Basic Example
 
