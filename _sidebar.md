@@ -14,4 +14,10 @@
 
 ### [**Actions**](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)
 
->[Command action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)
+>[Command action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions#1-command-action)
+
+>[Teleport action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions#2-teleport-action)
+
+>[Navigate action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions#3-navigate-action)
+
+>[Message action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions#4-message-action)
