@@ -61,11 +61,11 @@ Menu with a close button, a paper on click that sends a message "Hello!", and a 
 {
   "id": "example_menu",
   "name": "§3§lExample",
-  "group": ["example_group", 1],
+  "group": {"name": "example_group", "index": 1},
   "rows": 5,
   "items": [
-    {"slot":[5, 5], "type": "navigate", "navigate": {"action":"close"}},
-    {"slot":[2, 4], "type": "item", "item":{"id":"minecraft:papper","components":{"custom_name":"§aSay hello!"}},
+    {"slot":[5, 5], "type": "navigate", "action":"close"},
+    {"slot":[2, 4], "type": "item", "item":{"id":"minecraft:paper","components":{"custom_name":"§aSay hello!"}},
       "action":{
          "type":"sendmessage",
          "message": "Hello!"}},
