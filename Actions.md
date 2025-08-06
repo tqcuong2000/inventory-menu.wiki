@@ -9,5 +9,9 @@ This guide will walk you through the correct JSON structure needed to configure 
 
 The Command Action offers ultimate flexibility by allowing you to run any command when an item is clicked. This versatility means you can achieve almost any functionality you need in one click.
 
-For executing multiple commands at once, you will need to define them within a `.mcfunction` file. The table below provides the details on how to configure this action:
+For executing many commands at once, I suggest to define them within a `.mcfunction` file. The table below provides the details on how to configure this action:
 
+| Field | Type | Required? | Description |
+| :--- | :--- | :--- | :--- |
+|type|`"command"`|**Yes**|The value must be set to "command"|
+|commands|`String` or `List [String]`|**Yes**|Command to be executed|
