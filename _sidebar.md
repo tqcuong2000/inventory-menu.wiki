@@ -11,3 +11,5 @@
 > [**Advancement item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#3-for-type-item)
 
 ### [**Placeholders**](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
+
+### [***Actions***](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)
