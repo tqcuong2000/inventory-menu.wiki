@@ -34,7 +34,7 @@ This type lets you fully define your item such as custom name, lore, and more.
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Item Format.|
 |action|`Action`|No|An action to be performed when the item is clicked.|
 
-### 2. For type `navigate`
+### 2. For type `navigate`:
 This type is designed to be a navigator and simplifies your work by providing some built-in items to navigate through menus. It allows you to create items that open other menus, close the current one, or navigate between pages in a menu group.
 
 | Field | Type | Required? | Description |
@@ -43,7 +43,7 @@ This type is designed to be a navigator and simplifies your work by providing so
 |type|`"navigate"'|**yes**|Must be set to `"navigate"`
 |navigate|`Navigate Action`|**Yes**|The navigate action see this.
 
-### 3. For type 'advancement'
+### 3. For type `advancement`:
 As the name suggests, it shows your advancement progress. This can be default Minecraft advancements or ones you've added with a datapack. The item that appears in the menu depends on the advancement's display item.
 
 | Field | Type | Required? | Description |
