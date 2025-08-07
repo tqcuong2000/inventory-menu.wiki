@@ -33,10 +33,9 @@ You can use the `command` action for basic teleportation, but the dedicated `tel
 * The distance related xp cost is calculated following this formula: `min` + (`max` - `min`) * [`distance` / (`distance` + `saturation`)] 
 
 ### Placeholders for this action:
-* `%xp_cost%`: Show the xp cost
-* `%xp_cost_type%`: Show "level" or "points" depends on action.
+* `%xpcost%`: Show the xp cost
+* `%xpcosttype%`: Show "level" or "points" depends on action.
 * `%targetpos%`: Destination in X Y Z.
-* `%targetname%`: Name of target player (if present).
 
 ## 3. `Navigate` action
 Not to be confused with the `teleport` action which moves the player, the `navigate` action allows you to move between different menus. This navigation is based on a grouping system.
