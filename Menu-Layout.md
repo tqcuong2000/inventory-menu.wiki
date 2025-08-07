@@ -27,9 +27,9 @@ Each item in the items list should have the following structure. The exact field
 
 ### 1. For type `item`: 
 This type lets you fully define your item such as custom name, lore, and more.
+
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-menu.
 |type|`"item"`|**Yes**|Must be set to `"item"`|
 |slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the 
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Items Format.|
