@@ -31,7 +31,9 @@ Besides teleporting player around, it also comes with a dynamic xp cost based on
 
 ### **Important Note:** 
 * The `GlobalPos` object can be use to archive dimensional travel, it contains two fields: `pos` and `dimension`. Possible values for `dimension` are `minecraft:overword`, `minecraft:the_nether` and `minecraft:the_end`.
-* The distance related xp cost is calculated following this formula: `min` + (`max` - `min`) * [`distance` / (`distance` + `saturation`)] 
+
+* Use [this graph on Desmos](https://www.desmos.com/calculator/t92pngyud2) to help you visualize and choose a right saturation value.
+
 
 ### Placeholders for this action:
 * `%xpcost%`: Show the xp cost
