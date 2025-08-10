@@ -12,7 +12,6 @@ These are the top-level fields in your JSON object.
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-
 | name | `TextComponent` | No | The title displayed at the top of the menu. Defaults to an empty title if not set.|
 | rows | `Int[1-6]` | No | The number of rows in the menu. Must be between 1 and 6. Defaults to 3.|
 | group | {`"name"`:`String`, `"index"`:`int`} | No | Use for grouping this menu with others.|
