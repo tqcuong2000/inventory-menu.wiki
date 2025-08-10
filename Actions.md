@@ -8,18 +8,20 @@ The Command Action offers ultimate flexibility by allowing you to run any comman
 
 | FIELD | TYPE | REQUIRED? | DESCRIPTION |
 | :--- | :--- | :--- | :--- |
-|type|`string`|**Yes**|The value must be set to "command"|
-|commands|`string` or `List [string]`|**Yes**|Command to be executed|
+|type|`string`|**Yes**|The value must be set to "command".|
+|command|`string` or `List [string]`|**Yes**|Command(s) to be executed.|
+|silent|``boolean`|No|Should hide the command result? Defalt: `false`.|
+|as_player|`boolean`|No|Execute command as an player, limited by their permission level. Default: `false`.|
 
 ## 2. `Teleport` action
-Besides teleporting player around, it also comes with a dynamic xp cost based on range and location safety checking.
+Besides teleporting player around, it also comes with a dynamic XP cost based on range and location safety checking.
 
 | FIELD | TYPE | REQUIRED? | DESCRIPTION |
 | :--- | :--- | :--- | :--- |
 |type|`string`|**Yes**|The value must be set to "teleport"|
-|target|`string`, `BlockPos` or `GlobalPos`|**Yes**|`String:` The name or UUID of a player to teleport to. `BlockPos`: A specific coordinate in the current dimension, formatted as an array of three integers [x, y, z]. `GlobalPos`: An object for teleporting between dimensions.|
+|pos|`string`, `BlockPos` or `GlobalPos`|**Yes**|`String:` The name or UUID of a player to teleport to. `BlockPos`: A specific coordinate in the current dimension, formatted as an array of three integers [x, y, z]. `GlobalPos`: An object for teleporting between dimensions.|
 |cost|`int` or `CostObject`|No| XP cost, can be a number or object. Default value: `0`|
-|safecheck|`boolean`|No|Set this to `true` to prevent user teleport to dangerous location. Default value `false`|
+|safe_check|`boolean`|No|Set this to `true` to prevent user teleport to dangerous location. Default value `false`|
 
 ### Structure for `CostObject`:
 
@@ -36,9 +38,10 @@ Besides teleporting player around, it also comes with a dynamic xp cost based on
 
 
 ### Placeholders for this action:
-* `%xpcost%`: Show the xp cost
-* `%xpcosttype%`: Show "level" or "points" depends on `is_point` field.
-* `%targetpos%`: Destination in X Y Z.
+* `%xp_cost%`: Show the XP cost
+* `%xp_cost_type%`: Show "level" or "points" depends on `is_point` field.
+* `%target_pos%`: Destination in X Y Z.
+* `%target_name%`: Name of player target (if present)
 
 ## 3. `Navigate` action
 Not to be confused with the `teleport` action which moves the player, the `navigate` action allows you to move between different menus. This navigation is based on grouping system by using group name and index as a reference to direct the player to the next or previous menu in the sequence
