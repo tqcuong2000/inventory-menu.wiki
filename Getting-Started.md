@@ -6,7 +6,6 @@ A Datapack is a standard Minecraft feature used for adding and modifying game co
 Menus are defined using JSON files. You can use any text editor, but I recommend Visual Studio Code for the best experience. Copy and paste the minimal JSON code below into the file you just created. This represents the most basic structure for a valid menu.
 ``` json
 {
-  "id": "my_first_menu",
   "name": "My First Menu!",
   "rows": 3,
   "items": [
