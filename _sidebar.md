@@ -6,9 +6,9 @@
 
 > [**Static item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#1-for-type-item)
 
-> [**Navigate item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#2-for-type-item)
+> [**Navigate item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#2-for-type-navigate)
 
-> [**Advancement item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#3-for-type-item)
+> [**Advancement item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#3-for-type-advancement)
 
 ### [**Placeholders**](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
 
