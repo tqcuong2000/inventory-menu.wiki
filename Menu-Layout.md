@@ -42,7 +42,7 @@ This type is designed to be a navigator and simplifies your work by providing so
 |type|`"navigate"'|**Yes**|Must be set to `"navigate"`
 |slot|[`int`, `int`]|**Yes**|Position of item.
 |action|`"close"`,`"open_menu"`, `next_page`,`"previous_page"`|**Yes**|The navigate action, this will redicret you to another menu or close the current one.
-|menu|`String`|**Yes/No**|Id of the menu that will be opened. Only required if action value is `"open_menu"`
+|menu|`Identifier`|**Yes/No**|Id of the menu that will be opened. Only required if action value is `"open_menu"`
 
 ### 3. For type `advancement`:
 As the name suggests, it shows your advancement progress. This can be default Minecraft advancements or ones you've added with a datapack. The item that appears in the menu depends on the advancement's display item.
