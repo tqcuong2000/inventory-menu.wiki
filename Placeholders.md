@@ -16,26 +16,26 @@ List of placeholders that corresponding to menu opener
 |`%name%`| Player's name|
 |`%xp%`| Experience level|
 |`%healh%`| Heath|
-|`%maxhealth%`| Max health |
-|`%foodlevel%`| Food level
+|`%max_health%`| Max health |
+|`%food_level%`| Food level
 |`%saturation%`| Saturation level|
-|`%playerping%`|Ping in ms |
+|`%ping%`|Ping in ms |
 
 ## World related placeholder list
 
 | Name | Value |
 |---|---|
-|`%worldname%`|Name of the world|
-|`%Worlddays%`|Days passed|
+|`%world_name%`|Name of the world|
+|`%World_days%`|Days passed|
 |`%difficulty%`|Difficulty level|
-|`%worldtime24h%`|World time in 24h format|
+|`%world_time%`|World time in 24h format|
 
 ## Server related placeholder list
 
 | Name | Value |
 |---|---|
-|`%onlineplayers%`|Number of online players|
-|`%maxplayers%`|Max player capacity|
+|`%online_players%`|Number of online players|
+|`%max_players%`|Max player capacity|
 |`%motd%`|Server's motd|
 |`%version%`|Running Minecraft version|
 
