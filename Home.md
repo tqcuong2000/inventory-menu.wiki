@@ -47,9 +47,9 @@ To create your first menu file, follow these steps:
 
 3. Create your file inside the new menu folder. For this guide, let's create a new file and name it `my_menu.json`.
 
-4. In the `my_menu.json` file, paste this command into it then save and run `/reload` command if you're in Minecraft.
+4. In the `my_menu.json` file, paste the JSON below into it then save and run `/reload` command if you're in Minecraft.
  
-```json
+```JSON
 {"name": "My menu", "items": [{"type": "item", "slot": [1,1], "item": {"id": "minecraft:diamond"}}]}
 ```
 
@@ -58,12 +58,14 @@ To create your first menu file, follow these steps:
 
 This menu will be the example through this quick guide. At the end, you will have the menu that contains most of the important features this mod offers.
 
+After changing the content of a file, don’t forget to save it and to run the /reload command so the server can update your changes.
+
 ## The layout of menu
 
 As shown in the example above, the entire menu is defined within a single JSON object (using { and }). Besides the name and items fields, there are several other fields you can use for more customization. [This table](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#menu-structure) lists all available fields and their purpose.
 
 You know that you can name an item or lore whatever you want? Here's how to do it:
-```json
+```JSON
 {"name": "My menu", "items": [
   {
     "type": "item", 
@@ -78,7 +80,7 @@ Beside custom name and lore, you can also set custom model, enchant glint, ... E
 
 The items field is a JSON array, which means it is a list that can hold multiple item objects. To add more than one item, simply place another item object inside the square brackets [ ], separating each object with a comma (,).
  
-```json
+```JSON
 "items": [
   {
     "type": "item"
@@ -106,7 +108,7 @@ A placeholder is a special piece of text wrapped in percent signs (e.g., %name%)
 
 Here's how to use them in your menu:
 
-```json
+```JSON
 {
   "name": "My menu - %version%", 
   "items": [
@@ -128,11 +130,11 @@ There're many placeholders. Learn more about them [here](https://github.com/tqcu
 
 Actions are what bring your menus to life. They define what happens when a player clicks on an item. There are several action types available, each serving a different purpose—from sending a message to teleporting a player.
 
-This guide will focus on what is arguably the most versatile of these: the Command action.
+This guide will focus on what is arguably the most versatile of these: the Command action. Learn detail about other actions [here](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)
 
 The Command action runs a single command, or a list of commands, when a player clicks the item containing it. Below, you'll find the details on how to add this action to your menu.
 
-```json
+```JSON
 {
   "name": "My menu - %version%",
   "items": [
@@ -170,7 +172,7 @@ The Command action runs a single command, or a list of commands, when a player c
 The command field is flexible and can be defined in two ways, depending on your needs:
 For a single command: Provide a single string containing the command.
 
-```json
+```JSON
 "action":
 {
     "type":"command",
@@ -181,7 +183,7 @@ For a single command: Provide a single string containing the command.
 
 For multiple commands: Provide a list (or array) of strings. The commands will be executed in the order they are listed.
 
-```json
+```JSON
 "action":
 {
     "type": "command",
@@ -191,3 +193,63 @@ For multiple commands: Provide a list (or array) of strings. The commands will b
     ]
 }
 ```
+
+## Predicates
+
+Predicates are JSON structures found in `predicate` folder within the datapack. They are invoked with various means to check conditions within the world. They return a pass or fail result to the invoker, who acts differently based on this result. The return value of a predicate will determine if a player is allowed to do a certain action or open a menu. You can learn more about prdicate on [The Minecraft Wiki](https://minecraft.wiki/w/Predicate) or easily generate one using [this incredible tool](https://misode.github.io/predicate/) from Misode!
+
+In predicate folder create a predicate and name it `hold_diamond,json`, then paste this json data below into it: 
+```JSON
+{
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "equipment": {
+      "mainhand": {
+        "items": "minecraft:diamond"
+      }
+    }
+  }
+}
+```
+This predicate will check if the player is holding a diamond. And then, to use this in your menu, you just need to put it in the root of the menu or on an item in the items list:
+```JSON
+{
+  "name": "My menu - %version%",
+  "predicate": {
+    "id": "<namespace>:hold_diamond"
+  },
+  "items": [
+    {
+      "type": "item",
+      "slot": [1,1],
+      "predicate": {
+          "id": "<namespace>:hold_diamond"}
+      "item": {"id": "minecraft:diamond",
+        "components": {
+          "custom_name":"§b%name%'s diamond count",
+          "lore":["§7Diamond picked: §b%stat.picked_up.diamond%"]}},
+      "action": {
+        "type": "command",
+        "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"
+      }
+    }
+  ]
+}
+```
+Don't forget to change the `<namespace>` to the namespace of where your menu is stored.
+Only a player that is holding a diamond is able to open this menu, or use the diamond item in the menu. Of course, this is a simple predicate example, you can create a much more powerful conditional checking with predicate.
+
+## Grouping menus
+To enable navigation between a set of related menus (for example, different pages in a shop), you can assign them to a group. This allows you to use the 'navigate' action to easily scroll between them.
+This is done by adding a group object to your menu's JSON file. This object requires two fields:
+
+* name (String): A shared name that identifies the group. Menus with the same group name are considered part of the same collection.
+
+* index (Integer): The position of this specific menu within the group, starting from 0. This determines the order for "next" and "previous" navigation.
+
+In the `menu` folder, create another menu and name it "page2.json". then copy this JSON and paste into it:
+
+
+
+
