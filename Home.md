@@ -249,7 +249,29 @@ This is done by adding a group object to your menu's JSON file. This object requ
 * index (Integer): The position of this specific menu within the group, starting from 0. This determines the order for "next" and "previous" navigation.
 
 In the `menu` folder, create another menu and name it "page2.json". then copy this JSON and paste into it:
+```JSON
+{
+  "name": "Page 2",
+  "group": {"name": "my_menu", "index": 2},
+  "items": [
+    {"type": "navigate", "slot": [3,1] , "action": "previous"}
+  ]
+}
+```
 
+In the `my_menu.json` add a `group` field and an `item` like this:
+
+```JSON
+{
+  "group": {"name": "my_menu", "index": 1},
+  "items": [
+    {"type": "navigate", "slot": [3,9] , "action": "next"}
+  ]
+}
+```
+Click on an arrow to navigate to the correct menu.
+
+And that's it! You now know the basics of creating menus, adding items, and making them interactive with actions. The best way to learn is by experimenting, so go ahead and try creating your own custom menu. Happy building!
 
 
 
