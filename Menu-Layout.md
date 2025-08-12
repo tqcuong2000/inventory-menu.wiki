@@ -70,9 +70,7 @@ Menu with a close button, a paper on click that sends a message "Hello!", and a 
   "items": [
     {"slot":[5, 5], "type": "navigate", "action":"close"},
     {"slot":[2, 4], "type": "item", "item":{"id":"minecraft:paper","components":{"custom_name":"§aSay hello!"}},
-      "action":{
-         "type":"message",
-         "message": "Hello %bname%!"}},
+      "action":{"type":"message","message": "Hello %name%!"}},
     {"slot":[2,6], "type":"advancement", "advancementId":"minecraft:story/mine_diamond"}
   ]
 }
