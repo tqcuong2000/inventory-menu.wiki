@@ -13,7 +13,7 @@ These are the top-level fields in your JSON object.
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
 | name | `TextComponent` | No | The title displayed at the top of the menu. Defaults to an empty title if not set.|
-| rows | `Int[1-6]` | No | The number of rows in the menu. Must be between 1 and 6. Defaults to 3.|
+| rows | `int` | No | The number of rows in the menu. Must be between 1 and 6. Defaults to 3.|
 | group | {`"name"`:`String`, `"index"`:`int`} | No | Use for grouping this menu with others.|
 | items | `ItemsList` | **Yes** | A list where each object defines an item to be displayed in the menu.|
 
@@ -64,7 +64,6 @@ Menu with a close button, a paper on click that sends a message "Hello!", and a 
 
 ```json
 {
-  "id": "example_menu",
   "name": "§3§lExample",
   "group": {"name": "example_group", "index": 1},
   "rows": 5,
@@ -72,8 +71,8 @@ Menu with a close button, a paper on click that sends a message "Hello!", and a 
     {"slot":[5, 5], "type": "navigate", "action":"close"},
     {"slot":[2, 4], "type": "item", "item":{"id":"minecraft:paper","components":{"custom_name":"§aSay hello!"}},
       "action":{
-         "type":"sendmessage",
-         "message": "Hello!"}},
+         "type":"message",
+         "message": "Hello %bname%!"}},
     {"slot":[2,6], "type":"advancement", "advancementId":"minecraft:story/mine_diamond"}
   ]
 }
