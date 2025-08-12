@@ -13,7 +13,7 @@ Just like other datapack features, you'll define everything in JSON files. The p
 
 Follow these steps to install the datapack:
 
-1. Download [this datapack](https://www.google.com/search?q=link-to-your-releases-page).
+1. Download [this datapack](https://github.com/tqcuong2000/inventory-menu/blob/master/inventory-menu.zip).
 
 2. Unzip the downloaded file. You should now have a folder.
 
