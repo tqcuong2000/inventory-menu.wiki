@@ -1,3 +1,19 @@
+### [Quick Guide](https://github.com/tqcuong2000/inventory-menu/wiki)
+
+> [Setup datapack](https://github.com/tqcuong2000/inventory-menu/wiki#what-is-a-datapack-how-do-i-setup-one)
+
+> [Create your first menu](https://github.com/tqcuong2000/inventory-menu/wiki#create-your-first-menu)
+
+> [Layout of your menu](https://github.com/tqcuong2000/inventory-menu/wiki#the-layout-of-menu)
+
+> [Display dynamic information](https://github.com/tqcuong2000/inventory-menu/wiki#the-layout-of-menu)
+
+> [Assign an action](https://github.com/tqcuong2000/inventory-menu/wiki#the-layout-of-menu)
+
+> [Use predicate](https://github.com/tqcuong2000/inventory-menu/wiki#predicates)
+
+> [Grouping](https://github.com/tqcuong2000/inventory-menu/wiki#predicates)
+
 ### [**Menu Layout**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout)
 
 > [**Menu structure**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#menu-structure)
