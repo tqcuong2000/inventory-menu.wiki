@@ -21,5 +21,173 @@ Follow these steps to install the datapack:
 
 4. If you are in the game, run the command `/datapack list` to find its name and `/datapack enable` to activate the datapack.
 
-If you're not sure how to find your world's save folder, this [video](https://www.youtube.com/watch?v=5tlgOxnYkTE) provides a clear, step-by-step guide.
+### Notes:
+* If you're not sure how to find your world's save folder, this [video](https://www.youtube.com/watch?v=5tlgOxnYkTE) provides a clear, step-by-step guide
+
+* If you're the server owner or administrator, world save usually named `world` in the server directory.
+
+## Create your first menu
+
+All menus are defined in .json files. To edit these files effectively, I recommend using a proper code editor. While a basic text editor like Notepad will work, using one with syntax highlighting will help you avoid common errors.
+
+Your menu files must be placed inside a folder named menu, which is located within your datapack's namespace directory. To understand the structure, here is a visual example:
+```
+your_datapack/
+└── data/
+    └── your_namespace/
+        ├── advancement/
+        ├── function/
+        └── menu/      <-- Your .json menu files go here
+```
+To create your first menu file, follow these steps:
+
+1. Navigate to your datapack's namespace folder (e.g., `your_namespace`). This is the same level where you would find the `function` folders.
+
+2. Create the `menu` folder inside your namespace folder if it doesn't already exist.
+
+3. Create your file inside the new menu folder. For this guide, let's create a new file and name it `my_menu.json`.
+
+4. In the `my_menu.json` file, paste this command into it then save and run `/reload` command if you're in Minecraft.
  
+```json
+{"name": "My menu", "items": [{"type": "item", "slot": [1,1], "item": {"id": "minecraft:diamond"}}]}
+```
+
+5. In Minecraft, type `/menu `, you should see the suggestion of `<namespace>:my_menu` 
+
+
+This menu will be the example through this quick guide. At the end, you will have the menu that contains most of the important features this mod offers.
+
+## The layout of menu
+
+As shown in the example above, the entire menu is defined within a single JSON object (using { and }). Besides the name and items fields, there are several other fields you can use for more customization. [This table](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#menu-structure) lists all available fields and their purpose.
+
+You know that you can name an item or lore whatever you want? Here's how to do it:
+```json
+{"name": "My menu", "items": [
+  {
+    "type": "item", 
+    "slot": [1,1], 
+    "item": {"id": "minecraft:diamond", "components": {"custom_name":"§bA special diamond", "lore":["&7Shiny!"]}}
+  }
+ ]
+}
+```
+
+Beside custom name and lore, you can also set custom model, enchant glint, ... Everything that a Minecraft item supports!
+
+The items field is a JSON array, which means it is a list that can hold multiple item objects. To add more than one item, simply place another item object inside the square brackets [ ], separating each object with a comma (,).
+ 
+```json
+"items": [
+  {
+    "type": "item"
+    "slot": [1, 1],
+    "item": {"id": "minecraft:diamond", "components": {"custom_name":"§bA special diamond", "lore":["&7Shiny!"]}}
+  },
+  {
+    "type": "item"
+    "slot": [1, 2],
+    "item": "minecraft:emerald", "components": {"custom_name":"§bVillager's fortune"}
+  },
+  {
+    "type": "item"
+    "slot": [1, 3],
+    "item": "minecraft:paper"
+  }
+]
+```
+
+## Display dynamic information
+
+In many scenarios, you'll want to display dynamic information on your menu items—such as a player's name or the server's player count—rather than fixed text. The placeholder system is the tool for this job.
+
+A placeholder is a special piece of text wrapped in percent signs (e.g., %name%) that the mod automatically replaces with up-to-date information when a player views the menu.
+
+Here's how to use them in your menu:
+
+```json
+{
+  "name": "My menu - %version%", 
+  "items": [
+    {
+      "type": "item", 
+      "slot": [1,1], 
+      "item": {"id": "minecraft:diamond", 
+        "components": {
+          "custom_name":"§b%name%'s diamond count", 
+          "lore":["§7Diamonds picked up: §b%stat.picked_up.diamond%"]}}
+    }
+  ]
+}
+```
+
+There're many placeholders. Learn more about them [here](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
+
+### The Action System
+
+Actions are what bring your menus to life. They define what happens when a player clicks on an item. There are several action types available, each serving a different purpose—from sending a message to teleporting a player.
+
+This guide will focus on what is arguably the most versatile of these: the Command action.
+
+The Command action runs a single command, or a list of commands, when a player clicks the item containing it. Below, you'll find the details on how to add this action to your menu.
+
+```json
+{
+  "name": "My menu - %version%",
+  "items": [
+    {
+      "type": "item",
+      "slot": [1,1],
+      "item": {"id": "minecraft:diamond",
+        "components": {
+          "custom_name":"§b%name%'s diamond count",
+          "lore":["§7Diamond picked: §b%stat.picked_up.diamond%"]}},
+      "action": {
+        "type": "command",
+        "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"
+      }
+    },
+    {
+      "type": "item",
+      "slot": [1,2],
+      "item": {"id": "minecraft:emerald",
+        "components": {
+          "custom_name": "Give effect",
+          "lore": ["§7Nigh vision: §a30s", "§7Glowing: §a15s"]}},
+      "action": {
+        "type": "command",
+        "command": [
+          "effect give %name% night_vision 30 0",
+          "effect give %name% glowing 15 0"
+        ]
+      }
+    }
+  ]
+}
+```
+
+The command field is flexible and can be defined in two ways, depending on your needs:
+For a single command: Provide a single string containing the command.
+
+```json
+"action":
+{
+    "type":"command",
+    "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"
+}
+
+```
+
+For multiple commands: Provide a list (or array) of strings. The commands will be executed in the order they are listed.
+
+```json
+"action":
+{
+    "type": "command",
+    "command": [
+        "effect give %name% night_vision 30 0",
+        "effect give %name% glowing 15 0"
+    ]
+}
+```
