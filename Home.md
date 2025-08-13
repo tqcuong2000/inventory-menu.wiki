@@ -196,9 +196,9 @@ For multiple commands: Provide a list (or array) of strings. The commands will b
 
 ## Predicates
 
-Predicates are JSON structures found in `predicate` folder within the datapack. They are invoked with various means to check conditions within the world. They return a pass or fail result to the invoker, who acts differently based on this result. The return value of a predicate will determine if a player is allowed to do a certain action or open a menu. You can learn more about prdicate on [The Minecraft Wiki](https://minecraft.wiki/w/Predicate) or easily generate one using [this incredible tool](https://misode.github.io/predicate/) from Misode!
+Predicates are JSON structures found in `predicate` folder within the datapack. They are invoked with various means to check conditions within the world. They return a pass or fail result to the invoker, who acts differently based on this result. The return value of a predicate will determine if a player is allowed to do a certain action or open a menu. You can learn more about predicate on [The Minecraft Wiki](https://minecraft.wiki/w/Predicate) or easily generate one using [this incredible tool](https://misode.github.io/predicate/) from Misode!
 
-In predicate folder create a predicate and name it `hold_diamond,json`, then paste this json data below into it: 
+In predicate folder create a predicate and name it `hold_diamond.json`, then paste this JSON data below into it: 
 ```JSON
 {
   "condition": "minecraft:entity_properties",
