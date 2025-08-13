@@ -49,7 +49,7 @@ As the name suggests, it shows your advancement progress. This can be default Mi
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-|type|`"advancement"`|**Yes**|Must be set to `"advancement"`
+|type|`string`|**Yes**|Must be set to `"advancement"`
 |slot|[`int`, `int`]|**Yes**|Position of item.
 |id|`Identifier`|**Yes**|Your advancement id, for example: `"mineraft:story/mine_diamond"`, `"mypack:feed_a_parrot"`|
 |show_description|`boolean`|No|Should display description? Default: `true`|
