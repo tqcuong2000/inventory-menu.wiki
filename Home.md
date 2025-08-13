@@ -56,9 +56,9 @@ To create your first menu file, follow these steps:
 5. In Minecraft, type `/menu `, you should see the suggestion of `<namespace>:my_menu` 
 
 
-This menu will be the example through this quick guide. At the end, you will have the menu that contains most of the important features this mod offers.
+* This menu will be the example through this quick guide. 
 
-After changing the content of a file, don’t forget to save it and to run the /reload command so the server can update your changes.
+*  After changing the content of a file, don’t forget to save it and to run the /reload command so the server can update your changes.
 
 ## The layout of menu
 
