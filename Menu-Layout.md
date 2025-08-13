@@ -52,8 +52,8 @@ As the name suggests, it shows your advancement progress. This can be default Mi
 |type|`"advancement"`|**Yes**|Must be set to `"advancement"`
 |slot|[`int`, `int`]|**Yes**|Position of item.
 |id|`Identifier`|**Yes**|Your advancement id, for example: `"mineraft:story/mine_diamond"`, `"mypack:feed_a_parrot"`|
-|show_description|boolean|No|Should display description? Default: `true`|
-|show_complete|boolean|No|Should display complete status? Default: `true`| 
+|show_description|`boolean`|No|Should display description? Default: `true`|
+|show_complete|`boolean`|No|Should display complete status? Default: `true`| 
 
 ## Important Note
 * The first index of `slot` field (row index) can't be larger than the `rows` field of the menu. Obviously, the item's slot can't be larger than the size of menu itself.
