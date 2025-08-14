@@ -14,6 +14,6 @@ Example:
 {
     "id"      : "mypack:is_enough_point",
     "on_true" : {"type": "command", "command": "function mypack:do_something"},
-    "on_false": {"type":"message",  "message":"You can't open this menu because...."}
+    "on_false": {"type":"message",  "message": "You can't open this menu because...."}
 }
 ```
