@@ -35,3 +35,5 @@
 * [Navigate action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions#3-navigate-action)
 
 * [Message action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions#4-message-action)
+
+## [Predicates](https://github.com/tqcuong2000/inventory-menu/wiki/Predicates)
