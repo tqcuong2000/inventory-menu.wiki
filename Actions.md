@@ -22,12 +22,12 @@ Run a single command:
 
 Run multiple commands:
 ```JSON
-{"type": "command", "command":"Hello!", "as_player": true}
+{"type": "command", "command":["say This is the first message", "say This is the second message"]}
 ```
 
 Run command as player:
 ```JSON
-{"type": "command", "command":["say This is the first message", "say This is the second message"]}
+{"type": "command", "command":"Hello!", "as_player": true}
 ```
 
 Run a command without showing the player command's result
