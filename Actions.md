@@ -17,22 +17,22 @@ The Command Action offers ultimate flexibility by allowing you to run any comman
 
 Run a single command: 
 ```JSON
-{"type": "command", "command":"execute as @a run effect give @s minecraft:glowing 20 0"}
+"action":{"type": "command", "command":"execute as @a run effect give @s minecraft:glowing 20 0"}
 ```
 
 Run multiple commands:
 ```JSON
-{"type": "command", "command":["say This is the first message", "say This is the second message"]}
+"action":{"type": "command", "command":["say This is the first message", "say This is the second message"]}
 ```
 
 Run command as player:
 ```JSON
-{"type": "command", "command":"Hello!", "as_player": true}
+"action":{"type": "command", "command":"Hello!", "as_player": true}
 ```
 
 Run a command without showing the player command's result
 ```JSON
-{"type": "command", "command":"effect give %name% minecraft:night_vision 20 0", "silent": true}
+"action":{"type": "command", "command":"effect give %name% minecraft:night_vision 20 0", "silent": true}
 ```
 
 ## 2. `Teleport` action
