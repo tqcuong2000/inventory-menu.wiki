@@ -20,11 +20,13 @@ These are the top-level fields in your JSON object.
 Example:
 ```JSON
 {
-  "name" :"§6§lShop menu", 
-  "rows" : 5, "group": "gold_shop", 
-  "items":[
-     {"type":"item","slot":[1, 1],"id":"minecraft:gold_ingot"}]
+  "name" : "§6§lShop menu",
+  "rows" : 5, "group": "gold_shop",
+  "items": [
+    { "type": "item", "slot": [1, 1], "id": "minecraft:gold_ingot" }
+  ]
 }
+
 ```
 
 ## Items list
