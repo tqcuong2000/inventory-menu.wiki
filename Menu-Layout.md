@@ -40,13 +40,26 @@ There are currently 3 item types, each type has its own function depending on yo
 
 Each item in the items list should have the following structure. The exact fields depend on the which type item you choose: 
 
-### 1. For type `item`: 
-This type lets you fully define your item such as custom name, lore, and more.
+### 1. `Standard` item: 
+
+The Standard item type gives you complete control over every aspect of the item displayed in your menu. It uses the standard vanilla Minecraft ItemStack JSON format, meaning anything you can create with a /give command, you can create here.
+
+This allows for deep customization, including but not limited to:
+
+*    Custom Name & Lore: Define unique names and multi-line descriptions using the full range of JSON text components (colors, bold, italics, etc.).
+
+*    Custom Models & Textures: Assign a `ItemModel` component to your item, allowing it to have a completely unique appearance when used with a resource pack.
+
+*    Enchantment glint: Add enchantment glint to your item.
+
+*    And much more: Control the item count, set damage/durability, add item flags, and anything else the ItemStack format supports.
+
+While this type requires more configuration than specialized items, it offers limitless possibilities for creating truly unique menu elements.
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
 |type|`string`|**Yes**|Must be set to `"item"`|
-|slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the menu 
+|slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the menu |
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Items Format.|
 |action|[`Action`](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)|No|An action to be performed when the item is clicked.|
 |predicate|[`predicate_object`](https://github.com/tqcuong2000/inventory-menu/wiki/Predicates)|No|"Predicate ; if present, it will determine if a player is able to use the item."
@@ -60,14 +73,30 @@ Example
 }
 ```
 
-### 2. For type `navigate`:
-This type is designed to be a navigator and simplifies your work by providing some built-in items to navigate through menus. It allows you to create items that open other menus, close the current one, or navigate between pages in a menu group.
+### 2. `Navigator` item:
+The Navigator is a specialized item type designed to simplify menu navigation. It provides pre-configured buttons for common tasks, such as:
+
+*    Opening other menus
+
+*    Closing the current menu
+
+*    Navigating to the 'next' or 'previous' page within a menu group
+
+**Convenience vs. Customization**
+
+You can achieve the same results by creating a standard item and adding a 'navigate' action to it manually. The difference is a trade-off:
+
+*    The Manual Method ('navigate' action): Offers full control over the item's appearance (name, lore, model), but requires more configuration.
+
+*    The Navigator Item Type: Is much faster and easier to set up for common navigation tasks, but offers fewer customization options.
+
+Choose the method that best fits your needs. If you just need a simple "next page" button, the Navigator type is an excellent choice. If you need a uniquely designed button, use the manual method.
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
 |type|`string`|**Yes**|Must be set to `"navigate"`
 |slot|[`int`, `int`]|**Yes**|Position of item.
-|action|`"close"`,`"open"`, `next`,`"previous"`|**Yes**|The navigate action, this will redicret you to another menu or close the current one.
+|action|`string`|**Yes**|The navigate action, this will redirect you to another menu or close the current one. Possible values" `next`, `previous`, `open`, `close`
 |menu|`Identifier`|**Yes/No**|Id of the menu that will be opened. Only required if action value is `"open"`
 
 Example:
@@ -80,7 +109,7 @@ Example:
 }
 ```
 
-### 3. For type `advancement`:
+### 3. `Advancement` item:
 As the name suggests, it shows your advancement progress. This can be default Minecraft advancements or ones you've added with a datapack. The item that appears in the menu depends on the advancement's display item.
 
 | Field | Type | Required? | Description |
@@ -102,8 +131,13 @@ Example:
 }
 ```
 
-## Important Note
-* The first index of `slot` field (row index) can't be larger than the `rows` field of the menu. Obviously, the item's slot can't be larger than the size of menu itself.
-* These field `TextComponent` and `ItemStack` is default Minecraft JSON format, meaning you can use datapack generator on [Misode Datapack Generator](https://misode.github.io/) to design them.
+## Important Notes
 
+*    `slot` value validation: The value of an item's slot cannot be greater than the total number of available slots in the menu. Remember that each row has 9 columns.
+
+     *   Example: In a menu with rows: 3 (which has 3 rows and 9 columns), the maximum allowed value for slot is [3, 9].
+
+*    Using Vanilla JSON Formats: Fields that accept a `TextComponent` (like `custom_name` and `lore`) or an ItemStack use the standard vanilla Minecraft JSON format.
+
+     *   This means you can use external tools like the [Misode Datapack Generator](https://misode.github.io/) to create the complex JSON for these fields, and then simply paste the result into your menu file.
 
