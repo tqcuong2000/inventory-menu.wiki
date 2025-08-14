@@ -115,10 +115,11 @@ Here's how to use them in your menu:
     {
       "type": "item", 
       "slot": [1,1], 
-      "item": {"id": "minecraft:diamond", 
-        "components": {
-          "custom_name":"§b%name%'s diamond count", 
-          "lore":["§7Diamonds picked up: §b%stat.picked_up.diamond%"]}}
+      "item": {
+          "id": "minecraft:diamond", 
+          "components": {
+              "custom_name":"§b%name%'s diamond count", 
+              "lore"       :["§7Diamonds picked up: §b%stat.picked_up.diamond%"]}}
     }
   ]
 }
@@ -136,29 +137,31 @@ The Command action runs a single command, or a list of commands, when a player c
 
 ```JSON
 {
-  "name": "My menu - %version%",
+  "name" : "My menu - %version%",
   "items": [
     {
       "type": "item",
       "slot": [1,1],
-      "item": {"id": "minecraft:diamond",
-        "components": {
-          "custom_name":"§b%name%'s diamond count",
-          "lore":["§7Diamond picked: §b%stat.picked_up.diamond%"]}},
+      "item": {
+          "id": "minecraft:diamond",
+          "components": {
+              "custom_name":"§b%name%'s diamond count",
+              "lore"       :["§7Diamond picked: §b%stat.picked_up.diamond%"]}},
       "action": {
-        "type": "command",
+        "type"   : "command",
         "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"
       }
     },
     {
       "type": "item",
       "slot": [1,2],
-      "item": {"id": "minecraft:emerald",
-        "components": {
-          "custom_name": "Give effect",
-          "lore": ["§7Nigh vision: §a30s", "§7Glowing: §a15s"]}},
+      "item": {
+          "id": "minecraft:emerald",
+          "components": {
+              "custom_name": "Give effect",
+              "lore"       : ["§7Nigh vision: §a30s", "§7Glowing: §a15s"]}},
       "action": {
-        "type": "command",
+        "type"   : "command",
         "command": [
           "effect give %name% night_vision 30 0",
           "effect give %name% glowing 15 0"
@@ -173,9 +176,8 @@ The command field is flexible and can be defined in two ways, depending on your 
 For a single command: Provide a single string containing the command.
 
 ```JSON
-"action":
-{
-    "type":"command",
+"action":{
+    "type"   :"command",
     "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"
 }
 
@@ -184,9 +186,8 @@ For a single command: Provide a single string containing the command.
 For multiple commands: Provide a list (or array) of strings. The commands will be executed in the order they are listed.
 
 ```JSON
-"action":
-{
-    "type": "command",
+"action":{
+    "type"   : "command",
     "command": [
         "effect give %name% night_vision 30 0",
         "effect give %name% glowing 15 0"
@@ -202,39 +203,30 @@ In predicate folder create a predicate and name it `hold_diamond.json`, then pas
 ```JSON
 {
   "condition": "minecraft:entity_properties",
-  "entity": "this",
+  "entity"   : "this",
   "predicate": {
-    "equipment": {
-      "mainhand": {
-        "items": "minecraft:diamond"
-      }
-    }
-  }
+      "equipment": {
+          "mainhand": {
+          "items"   : "minecraft:diamond"}}}
 }
 ```
 This predicate will check if the player is holding a diamond. And then, to use this in your menu, you just need to put it in the root of the menu or on an item in the items list:
 ```JSON
 {
-  "name": "My menu - %version%",
-  "predicate": {
-    "id": "<namespace>:hold_diamond"
-  },
-  "items": [
-    {
-      "type": "item",
-      "slot": [1,1],
-      "predicate": {
-          "id": "<namespace>:hold_diamond"}
-      "item": {"id": "minecraft:diamond",
-        "components": {
-          "custom_name":"§b%name%'s diamond count",
-          "lore":["§7Diamond picked: §b%stat.picked_up.diamond%"]}},
+  "name"     : "My menu - %version%",
+  "predicate": {"id": "<namespace>:hold_diamond"},
+  "items"    : [{
+      "type"     : "item",
+      "slot"     : [1,1],
+      "predicate": {"id": "<namespace>:hold_diamond"}
+      "item"     : {
+          "id"        : "minecraft:diamond",
+          "components": {
+              "custom_name":"§b%name%'s diamond count",
+              "lore"       :["§7Diamond picked: §b%stat.picked_up.diamond%"]}},
       "action": {
-        "type": "command",
-        "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"
-      }
-    }
-  ]
+          "type"   : "command",
+          "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"}}]
 }
 ```
 Don't forget to change the `<namespace>` to the namespace of where your menu is stored.
@@ -251,11 +243,10 @@ This is done by adding a group object to your menu's JSON file. This object requ
 In the `menu` folder, create another menu and name it "page2.json". then copy this JSON and paste into it:
 ```JSON
 {
-  "name": "Page 2",
+  "name" : "Page 2",
   "group": {"name": "my_menu", "index": 2},
-  "items": [
-    {"type": "navigate", "slot": [3,1] , "action": "previous"}
-  ]
+  "items": [{
+      "type": "navigate", "slot": [3,1] , "action": "previous"}]
 }
 ```
 
@@ -264,9 +255,8 @@ In the `my_menu.json` add a `group` field and an `item` like this:
 ```JSON
 {
   "group": {"name": "my_menu", "index": 1},
-  "items": [
-    {"type": "navigate", "slot": [3,9] , "action": "next"}
-  ]
+  "items": [{
+      "type": "navigate", "slot": [3,9] , "action": "next"}]
 }
 ```
 Click on an arrow to navigate to the correct menu.
