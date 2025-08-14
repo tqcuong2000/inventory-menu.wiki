@@ -17,6 +17,16 @@ These are the top-level fields in your JSON object.
 | group | {`"name"`:`String`, `"index"`:`int`} | No | Use for grouping this menu with others.|
 | items | `ItemsList` | **Yes** | A list where each object defines an item to be displayed in the menu.|
 
+Example:
+```JSON
+{
+  "name":"§6§lShop menu", 
+  "rows": 5, "group": "gold_shop", 
+  "items":[
+     {"type":"item","slot":[1, 1],"id":"minecraft:gold_ingot"}]
+}
+```
+
 ## Items list
 Contains a list of items that appears in your menu, following a format like this: [{`_item1_`},{`__item2__`}]
 
@@ -34,6 +44,15 @@ This type lets you fully define your item such as custom name, lore, and more.
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Items Format.|
 |action|`Action`|No|An action to be performed when the item is clicked.|
 
+Example
+```JSON
+{
+  "type": "item",
+  "slot": [1, 9]
+  "item": "minecraft:diamond"
+}
+```
+
 ### 2. For type `navigate`:
 This type is designed to be a navigator and simplifies your work by providing some built-in items to navigate through menus. It allows you to create items that open other menus, close the current one, or navigate between pages in a menu group.
 
@@ -43,6 +62,16 @@ This type is designed to be a navigator and simplifies your work by providing so
 |slot|[`int`, `int`]|**Yes**|Position of item.
 |action|`"close"`,`"open_menu"`, `next_page`,`"previous_page"`|**Yes**|The navigate action, this will redicret you to another menu or close the current one.
 |menu|`Identifier`|**Yes/No**|Id of the menu that will be opened. Only required if action value is `"open_menu"`
+
+Example:
+```JSON
+{
+  "type"   : "navigate",
+  "slot"   : [1, 9],
+  "action" : "open",
+  "menu"   : "<namespace>:warp_menu"
+}
+```
 
 ### 3. For type `advancement`:
 As the name suggests, it shows your advancement progress. This can be default Minecraft advancements or ones you've added with a datapack. The item that appears in the menu depends on the advancement's display item.
@@ -55,26 +84,19 @@ As the name suggests, it shows your advancement progress. This can be default Mi
 |show_description|`boolean`|No|Should display description? Default: `true`|
 |show_complete|`boolean`|No|Should display complete status? Default: `true`| 
 
+Example:
+```JSON
+{
+  "type": "advancement",
+  "slot": [1, 9]
+  "id"  : "minecraft:story/mine_diamond",
+  "show_description" : true,
+  "show_complete": true
+}
+```
+
 ## Important Note
 * The first index of `slot` field (row index) can't be larger than the `rows` field of the menu. Obviously, the item's slot can't be larger than the size of menu itself.
 * These field `TextComponent` and `ItemStack` is default Minecraft JSON format, meaning you can use datapack generator on [Misode Datapack Generator](https://misode.github.io/) to design them.
 
-
-## Basic Example
-
-Menu with a close button, a paper on click that sends a message "Hello!", and a Diamond advancement.
-
-```json
-{
-  "name": "§3§lExample",
-  "group": {"name": "example_group", "index": 1},
-  "rows": 5,
-  "items": [
-    {"slot":[5, 5], "type": "navigate", "action":"close"},
-    {"slot":[2, 4], "type": "item", "item":{"id":"minecraft:paper","components":{"custom_name":"§aSay hello!"}},
-      "action":{"type":"message","message": "Hello %name%!"}},
-    {"slot":[2,6], "type":"advancement", "id":"minecraft:story/mine_diamond"}
-  ]
-}
-```
 
