@@ -26,7 +26,7 @@ Example:
       "name" : "gold_shop",
       "index": 1}
   "items": [
-      {"type": "item", "slot": [1, 1], "id": "minecraft:gold_ingot"}
+      {"type": "item", "slot": [1, 1], "item":{"id": "minecraft:gold_ingot"}}
   ]
 }
 
