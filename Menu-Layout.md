@@ -14,7 +14,7 @@ These are the top-level fields in your JSON object.
 | :--- | :--- | :--- | :--- |
 | name | `TextComponent` | No | The title displayed at the top of the menu. Defaults to an empty title if not set.|
 | rows | `int` | No | The number of rows in the menu. Must be between 1 and 6. Defaults to 3.|
-| group | {`"name"`:`String`, `"index"`:`int`} | No | Use for grouping this menu with others.|
+| group | {`"name"`:`string`, `"index"`:`int`} | No | Use for grouping this menu with others.|
 | items | `ItemsList` | **Yes** | A list where each object defines an item to be displayed in the menu.|
 
 Example:
@@ -44,7 +44,7 @@ This type lets you fully define your item such as custom name, lore, and more.
 
 | Field | Type | Required? | Description |
 | :--- | :--- | :--- | :--- |
-|type|`"item"`|**Yes**|Must be set to `"item"`|
+|type|`string`|**Yes**|Must be set to `"item"`|
 |slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the 
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Items Format.|
 |action|`Action`|No|An action to be performed when the item is clicked.|
