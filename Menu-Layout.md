@@ -21,9 +21,12 @@ Example:
 ```JSON
 {
   "name" : "§6§lShop menu",
-  "rows" : 5, "group": "gold_shop",
+  "rows" : 5, 
+  "group": {
+      "name" : "gold_shop",
+      "index": 1}
   "items": [
-    { "type": "item", "slot": [1, 1], "id": "minecraft:gold_ingot" }
+      {"type": "item", "slot": [1, 1], "id": "minecraft:gold_ingot"}
   ]
 }
 
