@@ -65,7 +65,7 @@ This type is designed to be a navigator and simplifies your work by providing so
 | :--- | :--- | :--- | :--- |
 |type|`string`|**Yes**|Must be set to `"navigate"`
 |slot|[`int`, `int`]|**Yes**|Position of item.
-|action|`"close"`,`"open_menu"`, `next_page`,`"previous_page"`|**Yes**|The navigate action, this will redicret you to another menu or close the current one.
+|action|`"close"`,`"open"`, `next`,`"previous"`|**Yes**|The navigate action, this will redicret you to another menu or close the current one.
 |menu|`Identifier`|**Yes/No**|Id of the menu that will be opened. Only required if action value is `"open"`
 
 Example:
