@@ -48,7 +48,7 @@ This type lets you fully define your item such as custom name, lore, and more.
 |type|`string`|**Yes**|Must be set to `"item"`|
 |slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the menu 
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Items Format.|
-|action|`Action`|No|An action to be performed when the item is clicked.|
+|action|[`Action`](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)|No|An action to be performed when the item is clicked.|
 |predicate|[`predicate_object`](https://github.com/tqcuong2000/inventory-menu/wiki/Predicates)|No|"Predicate ; if present, it will determine if a player is able to use the item."
 
 Example
