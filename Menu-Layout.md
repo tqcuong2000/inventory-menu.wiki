@@ -54,7 +54,7 @@ Example
 {
   "type": "item",
   "slot": [1, 9]
-  "item": "minecraft:diamond"
+  "item": {"id":"minecraft:diamond"}
 }
 ```
 
