@@ -61,7 +61,7 @@ While this type requires more configuration than specialized items, it offers li
 |type|`string`|**Yes**|Must be set to `"item"`|
 |slot|[`int`, `int`]|**Yes**| The position of the item in the menu, for example `"slot":[1,5]` will make the item appear on **row** 1, **column** 5 of the menu |
 |item|`ItemStack`|**Yes**|Represent the item, following Minecraft Items Format.|
-|action|[`Action`](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)|No|An action to be performed when the item is clicked.|
+|action|[`Action` or List[`Action`]](https://github.com/tqcuong2000/inventory-menu/wiki/Actions)|No|Actions to be performed when the item is clicked.|
 |predicate|[`predicate_object`](https://github.com/tqcuong2000/inventory-menu/wiki/Predicates)|No|"Predicate ; if present, it will determine if a player is able to use the item."
 
 Example
