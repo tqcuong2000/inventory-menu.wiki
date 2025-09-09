@@ -74,14 +74,6 @@ Teleport to a player
 "action":{"type": "teleport", "pos": "InfinityI"}
 ```
 
-Send teleport request to a player
-
-```JSON
-"action":{"type": "teleport", 
-    "pos": {"name": "InfinityI", "direct_tp": false}
-}
-```
-
 Teleport with fixed XP cost and safety checking:
 
 ```JSON
@@ -120,7 +112,7 @@ Not to be confused with the `teleport` action which moves the player, the `navig
 Open a menu:
 
 ```JSON
-"action": {"type": "navigate", "action": "open", "<namespace>:shop"}
+"action": {"type": "navigate", "action": "open", "menu":"<namespace>:shop"}
 ```
 
 Go to the next menu: 
