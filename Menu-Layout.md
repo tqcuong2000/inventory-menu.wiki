@@ -131,6 +131,43 @@ Example:
 }
 ```
 
+### 4. `Defined` item
+
+In some cases, you may want to reuse the same item across multiple menus. With defined items, you can pre-define an item once and reference it in different menus. The best part is that any changes you make to the item will automatically apply everywhere it’s used.
+
+Follow these step to create your item:
+
+1. Create a folder name `menu-item` in your datapack namespace.
+2. In the `menu-item` folder, create a json file. The file name will determine its id.
+3. Write your item in this json file.
+
+The structure is similar to a regular menu item, but without the `slot` and `predicate` fields.
+
+Example for `my-item.json`
+```JSON
+{
+  "type": "item",
+  "item": {
+     "id"         : "minecraft:emerald",
+     "components" : {
+       "custom_name": "My item",
+       "lore"       : ["This is my item"]}},
+  "action": {
+    "type": "message",
+    "message": "Hello %name%!"
+}}
+```
+
+Use a defined item in your menu:
+
+```JSON
+{
+  "type": "defined",
+  "slot": [1, 1],
+  "item_id": "<namespace>:my-item"
+}
+```
+
 ## Important Notes
 
 *    `slot` value validation: The value of an item's slot cannot be greater than the total number of available slots in the menu. Remember that each row has 9 columns.
