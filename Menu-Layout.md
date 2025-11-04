@@ -68,7 +68,7 @@ Example
 ```JSON
 {
   "type": "item",
-  "slot": [1, 9]
+  "slot": [1, 9],
   "item": {"id":"minecraft:diamond"}
 }
 ```
@@ -124,7 +124,7 @@ Example:
 ```JSON
 {
   "type": "advancement",
-  "slot": [1, 9]
+  "slot": [1, 9],
   "id"  : "minecraft:story/mine_diamond",
   "show_description" : true,
   "show_complete"    : true
