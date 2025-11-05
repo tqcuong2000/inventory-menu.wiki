@@ -34,10 +34,8 @@ Example:
 ```
 
 ## Items list
-Contains a list of items that appears in your menu, following a format like this: [{`_item1_`},{`__item2__`}]
 
-There are currently 3 item types, each type has its own function depending on your purpose. More types will be added in the future.The types are `item`, `navigate` and `advancement`.
-
+Contains a list of items that appears in your menu, following a format like this: [{`_item1_`},{`__item2__`}
 Each item in the items list should have the following structure. The exact fields depend on the which type item you choose: 
 
 ### 1. `Standard` item: 
