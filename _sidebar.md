@@ -18,7 +18,7 @@
 
 * [**Menu structure**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#menu-structure)
 
-* [**Static item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#1-for-type-item)
+* [**Standard item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#1-for-type-item)
 
 * [**Navigate item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#2-for-type-navigate)
 
