@@ -10,7 +10,7 @@ The Command Action offers ultimate flexibility by allowing you to run any comman
 | :--- | :--- | :--- | :--- |
 |type|`string`|**Yes**|The value must be set to "command".|
 |command|`string` or `List [string]`|**Yes**|Command(s) to be executed.|
-|silent|``boolean`|No|Should hide the command result? Defalt: `false`.|
+|silent|`boolean`|No|Should hide the command result? Default: `false`.|
 |as_player|`boolean`|No|Execute command as an player, limited by their permission level. Default: `false`.|
 
 ### Examples
