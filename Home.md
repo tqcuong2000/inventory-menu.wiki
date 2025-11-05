@@ -85,12 +85,12 @@ The items field is a JSON array, which means it is a list that can hold multiple
   {
     "type": "item"
     "slot": [1, 1],
-    "item": {"id": "minecraft:diamond", "components": {"custom_name":"§bA special diamond", "lore":["&7Shiny!"]}}
+    "item": {"id": "minecraft:diamond", "components": {"custom_name":"\"§bA special diamond\"", "lore":["\"&7Shiny!\""]}}
   },
   {
     "type": "item"
     "slot": [1, 2],
-    "item": "minecraft:emerald", "components": {"custom_name":"§bVillager's fortune"}
+    "item": "minecraft:emerald", "components": {"custom_name":"\"§bVillager's fortune\""}
   },
   {
     "type": "item"
@@ -118,8 +118,8 @@ Here's how to use them in your menu:
       "item": {
           "id": "minecraft:diamond", 
           "components": {
-              "custom_name":"§b%name%'s diamond count", 
-              "lore"       :["§7Diamonds picked up: §b%stat.picked_up.diamond%"]}}
+              "custom_name":"\"§b%name%'s diamond count\"", 
+              "lore"       :["\"§7Diamonds picked up: §b%stat.picked_up.diamond%\""]}}
     }
   ]
 }
@@ -145,8 +145,8 @@ The Command action runs a single command, or a list of commands, when a player c
       "item": {
           "id": "minecraft:diamond",
           "components": {
-              "custom_name":"§b%name%'s diamond count",
-              "lore"       :["§7Diamond picked: §b%stat.picked_up.diamond%"]}},
+              "custom_name":"\"§b%name%'s diamond count\"",
+              "lore"       :["\"§7Diamond picked: §b%stat.picked_up.diamond%\""]}},
       "action": {
         "type"   : "command",
         "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"
@@ -158,8 +158,8 @@ The Command action runs a single command, or a list of commands, when a player c
       "item": {
           "id": "minecraft:emerald",
           "components": {
-              "custom_name": "Give effect",
-              "lore"       : ["§7Nigh vision: §a30s", "§7Glowing: §a15s"]}},
+              "custom_name": "\"Give effect\"",
+              "lore"       : ["\"§7Nigh vision: §a30s\"", "\"§7Glowing: §a15s\""]}},
       "action": {
         "type"   : "command",
         "command": [
@@ -222,8 +222,8 @@ This predicate will check if the player is holding a diamond. And then, to use t
       "item"     : {
           "id"        : "minecraft:diamond",
           "components": {
-              "custom_name":"§b%name%'s diamond count",
-              "lore"       :["§7Diamond picked: §b%stat.picked_up.diamond%"]}},
+              "custom_name":"\"§b%name%'s diamond count\"",
+              "lore"       :["\"§7Diamond picked: §b%stat.picked_up.diamond%\""]}},
       "action": {
           "type"   : "command",
           "command": "say %name% has picked up a grand total of %stat.picked_up.diamond% diamonds!"}}]
