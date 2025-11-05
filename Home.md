@@ -109,7 +109,7 @@ Here's how to use them in your menu:
 
 There're many placeholders. Learn more about them [here](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
 
-### The Action System
+## The Action System
 
 Actions are what bring your menus to life. They define what happens when a player clicks on an item. There are several action types available, each serving a different purpose—from sending a message to teleporting a player.
 
