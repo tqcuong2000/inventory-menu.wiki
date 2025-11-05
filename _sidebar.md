@@ -18,11 +18,11 @@
 
 * [**Menu structure**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#menu-structure)
 
-* [**Standard item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#1-for-type-item)
+* [**Standard item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#1-standard-item)
 
-* [**Navigate item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#2-for-type-navigate)
+* [**Navigate item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#2-navigator-item)
 
-* [**Advancement item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#3-for-type-advancement)
+* [**Advancement item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#3-advancement-item)
 
 * [**Defined item**](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#4-defined-item)
 
