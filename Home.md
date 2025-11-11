@@ -34,7 +34,7 @@ To create your first menu file, follow these steps:
 
 5. In Minecraft, type `/menu `, you should see the suggestion of `<namespace>:my_menu` 
 
-*  After changing the content of a file, don’t forget to save it and to run the /reload command so the server can update your changes.
+> After changing the content of a file, don’t forget to save it and to run the /reload command so the server can update your changes.
 
 ## JSON Structure
 
@@ -57,11 +57,10 @@ Fields that accept a TextComponent (like custom_name and lore) or an ItemStack u
 }
 ```
 
-> In older versions of Minecraft, some examples might not work. To fix this, simply add the /" character at the beginning and end of any string in the custom name and lore fields.
+> In older versions of Minecraft, some examples might not work. To fix this, simply add the `/"` character at the beginning and end of any string in the custom name and lore fields.
 
 Beside custom name and lore, you can also set custom model, enchant glint, item count, ... Everything that a Minecraft item supports!
-
-The items field is a JSON array, which means it is a list that can hold multiple item objects. To add more than one item, simply place another item object inside the square brackets [ ], separating each object with a comma (,).
+To add more than one item, simply place another item object inside the square brackets [ ], separating each object with a comma (,).
  
 ```JSON
 {
