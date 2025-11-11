@@ -130,7 +130,7 @@ This action sends a message to the player. The message is fully customizable by 
 
 | FIELD | TYPE | REQUIRED? | DESCRIPTION |
 | :--- | :--- | :--- | :--- |
-|type|`string`|**Yes**|The value must be set to "teleport"|
+|type|`string`|**Yes**|The value must be set to "message"|
 |message|`string` or `TextComponent`|**Yes**| The message you want to send, can use Minecraft text format to define.
 |global|`boolean`|No|If set `true`, the message will show for everyone on the server. Default: `false`
 
