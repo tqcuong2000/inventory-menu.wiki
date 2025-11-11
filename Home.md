@@ -9,7 +9,7 @@ If you’re not familiar with creating datapacks, check out [this tutorial](http
 
 All menus are defined in .json files. To edit these files effectively, It's recommended using a proper code editor. While a basic text editor like Notepad will work, using one with syntax highlighting will help you avoid common errors.
 
-Your menu files must be placed inside a folder named 'menu', which is located within your datapack's namespace directory. To understand the structure, here is a visual example:
+Your menu files must be placed inside a folder named 'menu', which is located within your datapack's namespace directory.
 ```
 your_datapack/
 └── data/
@@ -56,6 +56,8 @@ Fields that accept a TextComponent (like custom_name and lore) or an ItemStack u
           "lore": ["&7Shiny!"]}}}]
 }
 ```
+
+> In older versions of Minecraft, some examples might not work. To fix this, simply add the /" character at the beginning and end of any string in the custom name and lore fields.
 
 Beside custom name and lore, you can also set custom model, enchant glint, item count, ... Everything that a Minecraft item supports!
 
