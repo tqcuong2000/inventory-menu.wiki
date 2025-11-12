@@ -1,13 +1,13 @@
 # Quick guide
 Welcome to the Inventory Menu Wiki! This quick guide will walk you through setting up your first menu and explain the basic features of the mod.
 
-## Datapack Installation
+## ⚙️ Datapack Installation
 
-If you’re not familiar with creating datapacks, check out [this tutorial](https://minecraft.wiki/w/Tutorial:Creating_a_data_pack) to learn how to set one up.
+If you’re not familiar with creating datapacks, check out [**this tutorial**](https://minecraft.wiki/w/Tutorial:Creating_a_data_pack) to learn how to set one up.
 
-## Create your first menu
+## ✏️ Create your first menu
 
-All menus are defined in .json files. To edit these files effectively, It's recommended using a proper code editor. While a basic text editor like Notepad will work, using one with syntax highlighting will help you avoid common errors.
+All menus are defined in **.json** files. To edit these files effectively, It's recommended using a proper code editor. While a basic text editor like Notepad will work, using one with syntax highlighting will help you avoid common errors.
 
 Your menu files must be placed inside a folder named 'menu', which is located within your datapack's namespace directory.
 ```
@@ -34,9 +34,9 @@ To create your first menu file, follow these steps:
 
 5. In Minecraft, type `/menu `, you should see the suggestion of `<namespace>:my_menu` 
 
-> After changing the content of a file, don’t forget to save it and to run the /reload command so the server can update your changes.
+> After changing the content of a file, don’t forget to **save it** and to run the `/reload` command so the server can update your changes.
 
-## JSON Structure
+## 📃 JSON Structure
 
 As shown in the example above, the entire menu is defined within a single JSON object (using { and }). Besides the name and items fields, there are several other fields you can use for more customization. [This table](https://github.com/tqcuong2000/inventory-menu/wiki/Menu-Layout#menu-structure) lists all available fields and their purpose.
 
@@ -57,7 +57,7 @@ Fields that accept a TextComponent (like custom_name and lore) or an ItemStack u
 }
 ```
 
-> In older versions of Minecraft, some examples might not work. To fix this, simply add the `/"` character at the beginning and end of any string in the custom name and lore fields.
+> In older versions of Minecraft, some examples **might not work**. To fix this, simply add the `/"` character at the beginning and end of any string in the custom name and lore fields.
 
 Beside custom name and lore, you can also set custom model, enchant glint, item count, ... Everything that a Minecraft item supports!
 To add more than one item, simply place another item object inside the square brackets [ ], separating each object with a comma (,).
@@ -83,7 +83,41 @@ To add more than one item, simply place another item object inside the square br
 }
 ```
 
-## Placeholders and display text on context
+## 📖 Open a Menu
+
+Each menu has a **unique ID** determined by the name of the file that defines it.
+For example: `minecraft:shop`, `server:rules/show`, and so on.
+Inventory Menu provides several ways for players to open a menu.
+
+### 1. Menu Command
+
+The fastest way to open a menu is by using the /menu command.
+For example, to open the `minecraft:shop menu`, use the following command:
+```mcfunction
+/menu minecraft:shop
+```
+
+### 2. Item interaction
+
+Right-click an item that contains custom data with the menu key.
+Example command to give yourself an item that opens a specific menu:
+```mcfunction
+/give @s minecraft:book[minecraft:custom_data={menu:"<namespace>:<menu_id>"}]
+```
+
+### 3. Entity Interaction
+Right-click an entity tagged with a menu identifier.
+Example command to summon an entity that opens a specific menu when clicked:
+```
+/summon minecraft:villager ~ ~ ~ {Tags:["menu-<namespace>:<menu_id>"]}
+```
+Because the `/tag` command doesn’t accept special characters, use the following command instead to add a menu tag to an existing entity:
+```mcfunction
+/data merge entity @e[type=villager,limit=1,sort=nearest] {Tags:["menu-minecraft:shop"]}
+```
+
+
+## 📃 Placeholders and display text on context
 
 In many scenarios, you'll want to display dynamic information on your menu items—such as a player's name or the server's player count—rather than fixed text. The placeholder system is the tool for this job.
 
@@ -110,7 +144,7 @@ Here's how to use them in your menu:
 
 There're many placeholders. Learn more about them [here](https://github.com/tqcuong2000/inventory-menu/wiki/Placeholders)
 
-## The Action System
+## ⚙️ The Action System
 
 Actions are what bring your menus to life. They define what happens when a player clicks on an item. There are several action types available, each serving a different purpose—from sending a message to teleporting a player.
 
@@ -182,7 +216,7 @@ For multiple commands: Provide a list (or array) of strings. The commands will b
 }
 ```
 
-## Predicates
+## 📝 Predicates
 
 Predicates are JSON structures found in `predicate` folder within the datapack. They are invoked with various means to check conditions within the world. They return a pass or fail result to the invoker, who acts differently based on this result. The return value of a predicate will determine if a player is allowed to do a certain action or open a menu. You can learn more about predicate on [The Minecraft Wiki](https://minecraft.wiki/w/Predicate) or easily generate one using [this incredible tool](https://misode.github.io/predicate/) from Misode!
 
@@ -218,7 +252,7 @@ This predicate will check if the player is holding a diamond. And then, to use t
 ```
 Only a player that is holding a diamond is able to open this menu, or use the diamond item in the menu. Of course, this is a simple predicate example, you can create a much more powerful conditional checking with predicate.
 
-## Grouping menus
+## ➕ Grouping menus
 To enable navigation between a set of related menus (for example, different pages in a shop), you can assign them to a group. This allows you to use the 'navigate' action to easily scroll between them.
 This is done by adding a group object to your menu's JSON file. This object requires two fields:
 
