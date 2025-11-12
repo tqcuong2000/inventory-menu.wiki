@@ -24,6 +24,28 @@ When the item is clicked, if no predicate is present or the predicate returns su
 
 Example: 
 ```json
-
+{
+      "type": "item",
+      "slot": [1, 1],
+      "item": {"id": "minecraft:diamond"},
+      "sound": "click",
+    }
 ```
+In certain cases, you may want different sounds to play depending on the predicate result.
+For example, play the success sound when the predicate passes, and the fail sound when it fails.
+This can be achieved by defining both sound effects as a list, the first one is for predicate passed and the second one is for predicate fails.
+
+Example
+
+```json
+{
+      "type": "item",
+      "slot": [1, 2],
+      "item": {"id": "minecraft:diamond"},
+      "sound": ["success", "fail"],
+      "predicate": {"id": "minecraft:hold_diamond"}
+    }
+```
+
+
 
