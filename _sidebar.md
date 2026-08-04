@@ -25,6 +25,8 @@
 
 * [Message action](https://github.com/tqcuong2000/inventory-menu/wiki/Actions#4-message-action)
 
+* [Action costs](https://github.com/tqcuong2000/inventory-menu/wiki/Action-Cost)
+
 ## [Predicates](https://github.com/tqcuong2000/inventory-menu/wiki/Predicates)
 
 ## [Play sound on item click](https://github.com/tqcuong2000/inventory-menu/wiki/Play-sound-on-item-click)
